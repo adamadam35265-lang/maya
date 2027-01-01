@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10070d">
+<title>MAYA · ليلة لا تُنسى</title>
+<style>
+:root{--rose:#ff557d;--gold:#f5d49a;--ink:#10070d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif}
+body{min-height:100vh;overflow-x:hidden;color:#fff;background:
+ radial-gradient(ellipse at 50% 105%,#612039 0,transparent 45%),
+ radial-gradient(ellipse at 15% 15%,#3a1429 0,transparent 35%),
+ linear-gradient(145deg,#08070d,#1b0b18 55%,#09070c)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:47px 47px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12}to{opacity:.5}}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px;position:relative}
+.glow{position:fixed;width:340px;height:340px;border-radius:50%;background:#e52d6930;filter:blur(75px);left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
+.card{width:min(100%,510px);text-align:center;position:relative;padding:30px 22px 34px;border:1px solid #e9b7c34a;border-radius:28px;background:linear-gradient(160deg,#ffffff0c,#170b16d9 55%,#08070bcc);box-shadow:0 25px 90px #0009,inset 0 0 35px #ff7c9b0b;backdrop-filter:blur(8px)}
+.kicker{font-size:12px;letter-spacing:4px;color:#e8b9c8;margin:0 0 10px}
+h1{font-family:Georgia,serif;font-size:clamp(42px,12vw,68px);letter-spacing:3px;color:#ffe0bd;text-shadow:0 0 24px #ff739a88;margin:0}
+.subtitle{font-size:14px;color:#e8cbd3;margin:8px 0 22px}
+.line{height:1px;width:78%;margin:0 auto 24px;background:linear-gradient(90deg,transparent,#d9a6ae,transparent)}
+.scene{height:255px;display:grid;place-items:center;position:relative;perspective:800px}
+.gift{position:relative;width:150px;height:125px;cursor:pointer;filter:drop-shadow(0 15px 22px #0009);transition:transform .5s}
+.gift:hover{transform:translateY(-5px) scale(1.03)}
+.box{position:absolute;bottom:0;left:8px;width:134px;height:91px;border-radius:8px;background:linear-gradient(115deg,#a3163b,#ed5474 48%,#83102f);box-shadow:inset -12px 0 20px #5b0820,inset 8px 0 14px #ff9bad}
+.box:before{content:"";position:absolute;left:55px;top:0;width:23px;height:100%;background:linear-gradient(90deg,#d6a85f,#ffe5a1,#b57b35)}
+.lid{position:absolute;z-index:3;top:25px;left:0;width:150px;height:30px;border-radius:7px;background:linear-gradient(110deg,#b51c43,#ff7892,#8f1030);box-shadow:0 5px 10px #0005;transform-origin:12% 85%;transition:transform 1.25s cubic-bezier(.2,.8,.2,1),top 1.25s}
+.lid:before{content:"";position:absolute;left:63px;top:0;width:24px;height:100%;background:linear-gradient(90deg,#d6a85f,#ffe5a1,#b57b35)}
+.bow{position:absolute;z-index:4;top:3px;left:55px;width:40px;height:27px}
+.bow:before,.bow:after{content:"";position:absolute;width:23px;height:18px;border:7px solid #f6d18a;border-radius:80% 80% 20% 80%;top:0}
+.bow:before{left:-8px;transform:rotate(25deg)}.bow:after{right:-8px;transform:scaleX(-1) rotate(25deg)}
+.gift.open .lid{transform:translate(-18px,-95px) rotate(-24deg);top:0}
+.gift.open{animation:lift .9s ease forwards}
+@keyframes lift{50%{transform:translateY(-16px)}100%{transform:translateY(0)}}
+.heart{position:absolute;z-index:5;font-size:45px;color:#ff416e;text-shadow:0 0 20px #ff376f;opacity:0;transform:translateY(30px) scale(.2);pointer-events:none}
+.gift.open .heart{animation:heartRise 2.1s 1s forwards}
+@keyframes heartRise{0%{opacity:0;transform:translateY(35px) scale(.2)}55%{opacity:1;transform:translateY(-75px) scale(1.15)}100%{opacity:1;transform:translateY(-65px) scale(1)}}
+.instruction{font-size:13px;color:#f2cbd4;margin:0 0 12px}
+button{border:1px solid #f4c6a0;background:linear-gradient(135deg,#a91d48,#e64f77);color:#fff;padding:13px 25px;border-radius:999px;font-size:14px;cursor:pointer;box-shadow:0 8px 25px #d72c5a38;transition:.25s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.message{opacity:0;max-height:0;overflow:hidden;transform:translateY(18px);transition:opacity 1.5s,transform 1.5s,max-height 1.5s;margin-top:0}
+.message.show{opacity:1;max-height:500px;transform:translateY(0);margin-top:22px}
+.message h2{font-size:22px;color:#ffe0bd;margin:0 0 12px}
+.message p{font-size:15px;line-height:2.1;color:#f4dfe5;margin:0}
+.signature{color:#eeb4c4!important;margin-top:14px!important}
+.mist{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,#e8dce6cc,transparent 65%);filter:blur(18px)}
+.mist.go{animation:mist 3.6s ease forwards}
+@keyframes mist{0%{opacity:0}30%{opacity:.88}100%{opacity:0}}
+.footer{font-size:10px;letter-spacing:2px;color:#a77d8e;margin-top:25px}
+@media(max-width:390px){.card{padding:25px 16px}.scene{height:230px}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="mist" id="mist"></div>
+<main class="wrap"><section class="card">
+<p class="kicker">A MIDNIGHT TO REMEMBER · 2027</p>
+<h1>MAYA</h1>
+<p class="subtitle">إلى مايا… مع بداية عام جديد</p>
+<div class="line"></div>
+<div class="scene">
+  <div class="gift" id="gift" role="button" tabindex="0" aria-label="افتحي الهدية">
+    <div class="lid"></div><div class="bow"></div><div class="box"></div><div class="heart">♥</div>
+  </div>
+</div>
+<p class="instruction" id="instruction">هناك أمنية صغيرة تنتظر أن تكتشفيها…</p>
+<button id="openBtn">افتحي هديتكِ ✨</button>
+<div class="message" id="message">
+<h2>إلى مايا العزيزة 🌹</h2>
+<p>مع إشراقة عام 2027، أتمنى أن تحمل لكِ الأيام القادمة سعادةً لا تنتهي، وطمأنينةً تملأ قلبكِ، وأحلاماً تتحول إلى واقع جميل.</p>
+<p>أتمنى أن ترافقكِ الابتسامة في كل صباح، وأن تجدي في طريقكِ الخير والمحبة والنجاح، وأن تكون كل لحظة قادمة أجمل من التي سبقتها.</p>
+<p>كوني دائماً كما أنتِ… مميزة، متألقة، وقريبة من كل ما يجعل قلبكِ سعيداً.</p>
+<p class="signature">عام جديد سعيد يا مايا، وكل الأمنيات الجميلة لكِ. ❤️</p>
+</div>
+<div class="footer">WITH WARM WISHES · 2027</div>
+</section></main>
+<script>
+const gift=document.getElementById('gift'),btn=document.getElementById('openBtn'),msg=document.getElementById('message'),mist=document.getElementById('mist'),instruction=document.getElementById('instruction');
+let opened=false;
+function openGift(){if(opened)return;opened=true;gift.classList.add('open');btn.disabled=true;btn.textContent='هدية صغيرة من القلب ❤️';instruction.textContent='لأنكِ تستحقين كل الأشياء الجميلة…';setTimeout(()=>mist.classList.add('go'),1700);setTimeout(()=>msg.classList.add('show'),3000)}
+btn.addEventListener('click',openGift);gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+</script>
+</body></html>
